@@ -1,0 +1,83 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "title": "AI Bùng Nổ 2025",
+    "source": {
+      "url": "local",
+      "domain": "local"
+    }
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "voiceText": "Trí tuệ nhân tạo đang thay đổi thế giới với tốc độ chưa từng có trong lịch sử loài người.",
+      "kenBurns": "zoom-in",
+      "templateData": {
+        "template": "hook",
+        "headline": "AI đang thay đổi thế giới",
+        "subhead": "Bạn đã sẵn sàng chưa?"
+      }
+    },
+    {
+      "id": "body-1",
+      "type": "body",
+      "voiceText": "Năm 2025, thị trường AI toàn cầu đạt hơn hai nghìn tỷ đô la, tăng gấp đôi chỉ trong vòng hai năm.",
+      "kenBurns": "zoom-out",
+      "templateData": {
+        "template": "stat-hero",
+        "value": "2.000 Tỷ $",
+        "label": "Thị trường AI toàn cầu",
+        "context": "Tăng gấp đôi trong 2 năm",
+        "icon": "chart"
+      }
+    },
+    {
+      "id": "body-2",
+      "type": "body",
+      "voiceText": "Ba lý do khiến AI phát triển nhanh đến vậy: phần cứng GPU mạnh hơn, dữ liệu khổng lồ và thuật toán ngày càng thông minh.",
+      "kenBurns": "pan-left",
+      "templateData": {
+        "template": "feature-list",
+        "title": "Vì sao AI tăng trưởng vũ bão?",
+        "bullets": [
+          "GPU mạnh hơn gấp 100 lần",
+          "Dữ liệu tỷ tỷ điểm mỗi ngày",
+          "Thuật toán tự học siêu việt",
+          "Vốn đầu tư kỷ lục toàn cầu"
+        ]
+      }
+    },
+    {
+      "id": "body-3",
+      "type": "body",
+      "voiceText": "So sánh giữa con người và AI: AI xử lý một triệu tác vụ mỗi giây, trong khi con người chỉ làm được vài chục.",
+      "kenBurns": "zoom-in",
+      "templateData": {
+        "template": "comparison",
+        "left": {
+          "label": "Con người",
+          "value": "~30 tác vụ/s",
+          "color": "blue"
+        },
+        "right": {
+          "label": "AI hiện đại",
+          "value": "1M+ tác vụ/s",
+          "color": "purple",
+          "winner": true
+        }
+      }
+    },
+    {
+      "id": "body-4",
+      "type": "body",
+      "voiceText": "Điều quan trọng nhất: AI không thay thế con người, AI thay thế những người không biết dùng AI.",
+      "kenBurns": "pan-right",
+      "templateData": {
+        "template": "callout",
+        "statement": "AI không thay thế bạn. Nhưng người dùng AI thì có thể.",
+        "tag": "Sự thật năm 2025"
+      }
+    }
+  ]
+}

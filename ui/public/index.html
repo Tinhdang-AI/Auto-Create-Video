@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto News Video</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-titles">
+                <h1>Auto News Video</h1>
+                <p>Dán script.json &rarr; bấm chạy &rarr; nhận video 9:16</p>
+            </div>
+            <div class="header-actions">
+                <span class="status-badge" id="serverStatus"><i class="fa-solid fa-circle" style="color: #4ade80;"></i> Server online</span>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Left Column: Inputs -->
+            <div class="left-panel">
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="channelName">Tên kênh</label>
+                        <input type="text" id="channelName" value="Công nghệ thông tin">
+                    </div>
+                    <div class="input-group">
+                        <label for="renderQuality">Chất lượng render</label>
+                        <select id="renderQuality">
+                            <option value="draft">Thử nhanh (draft · 24fps)</option>
+                            <option value="high">Chất lượng cao (1080p · 60fps)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="script-section">
+                    <div class="script-label-row">
+                        <label for="scriptJson">script.json</label>
+                        <div id="jsonValidIndicator" class="json-indicator"></div>
+                    </div>
+                    <div class="textarea-wrapper">
+                        <textarea id="scriptJson" spellcheck="false" placeholder='{"version":"1.0","metadata":{...},"scenes":[...]}'></textarea>
+                    </div>
+                    <div id="jsonError" class="json-error-msg" style="display:none;"></div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" id="btnLoadSample"><i class="fa-solid fa-file-code"></i> Nạp mẫu</button>
+                    <button class="btn btn-secondary" id="btnCopyPrompt"><i class="fa-solid fa-copy"></i> Copy prompt Gemini</button>
+                    <button class="btn btn-secondary" id="btnFormatJson"><i class="fa-solid fa-indent"></i> Format JSON</button>
+                    <button class="btn btn-primary" id="btnCreateVideo"><i class="fa-solid fa-play"></i> Tạo video</button>
+                </div>
+
+                <div class="helper-text">
+                    <p><strong>Copy prompt Gemini</strong> &rarr; dán vào Gemini &rarr; thêm URL hoặc text bài báo &rarr; dán JSON trả về vào ô trên. Hỗ trợ templates: <code>hook</code>, <code>stat-hero</code>, <code>feature-list</code>, <code>comparison</code>, <code>callout</code>, <code>timeline</code>.</p>
+                </div>
+            </div>
+
+            <!-- Right Column: Progress + Preview -->
+            <div class="right-panel">
+                <div class="progress-card">
+                    <div class="progress-header">Tiến trình</div>
+                    <div class="progress-content">
+                        <h3 id="progressStatus">Chưa chạy</h3>
+                        <p id="progressMessage">Bấm Tạo video để bắt đầu.</p>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+                        </div>
+                        <div class="progress-percentage" id="progressPercentage">0%</div>
+                    </div>
+                </div>
+
+                <!-- Video Preview (ẩn cho đến khi có video) -->
+                <div class="video-preview-card" id="videoPreviewCard" style="display:none;">
+                    <div class="progress-header">
+                        <i class="fa-solid fa-film"></i> Xem trước video
+                    </div>
+                    <div class="video-preview-content">
+                        <video id="videoPlayer" controls playsinline>
+                            Trình duyệt không hỗ trợ video.
+                        </video>
+                        <div class="video-actions">
+                            <button class="btn btn-secondary btn-sm" id="btnDownloadVideo">
+                                <i class="fa-solid fa-download"></i> Tải xuống
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tech-details-container">
+                    <button class="btn-toggle-details" id="btnToggleDetails">
+                        <i class="fa-solid fa-caret-right" id="detailsIcon"></i> Chi tiết kỹ thuật
+                    </button>
+                    <div class="tech-details-content" id="techDetailsContent" style="display: none;">
+                        <p>Thông tin log sẽ hiển thị ở đây khi đang render video.</p>
+                        <pre id="logOutput"></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
