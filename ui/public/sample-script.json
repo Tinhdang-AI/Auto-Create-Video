@@ -78,6 +78,18 @@
         "statement": "AI không thay thế bạn. Nhưng người dùng AI thì có thể.",
         "tag": "Sự thật năm 2025"
       }
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "voiceText": "Hãy nhấn vào link ở phần bình luận để nhận ngay phần quà hấp dẫn nhé.",
+      "kenBurns": "zoom-out",
+      "templateData": {
+        "template": "cta",
+        "headline": "Bạn muốn nhận tài liệu AI?",
+        "ctaText": "👉 Nhấn vào link ở phần bình luận",
+        "icon": "star"
+      }
     }
   ]
 }

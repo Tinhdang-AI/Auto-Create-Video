@@ -1,7 +1,7 @@
 import puppeteer from 'puppeteer';
 import path from 'path';
 import { renderHTMLForScene } from './templates';
-import { getAudioDuration, createVideoClip, concatClips } from './ffmpeg';
+import { getAudioDuration, createVideoClip, concatClipsWithTransitions, ClipAsset } from './ffmpeg';
 import { generateAllTTS } from '../tts/index';
 import { ensureDir, cleanupDir } from '../utils/cleanup';
 import { CONFIG } from '../utils/config';
@@ -56,6 +56,29 @@ export async function renderVideo(
   const scenes: any[] = script.scenes ?? [];
   if (!scenes.length) throw new Error('Script không có scene nào!');
 
+  function pickMotionForScene(scene: any, index: number): string {
+    if (scene?.kenBurns) return scene.kenBurns;
+
+    const template = scene?.templateData?.template ?? 'callout';
+    switch (template) {
+      case 'hook':
+        return 'cinematic';
+      case 'stat-hero':
+        return index % 2 === 0 ? 'zoom-in' : 'zoom-out';
+      case 'feature-list':
+        return 'pan-up';
+      case 'comparison':
+        return index % 2 === 0 ? 'pan-left' : 'pan-right';
+      case 'timeline':
+        return 'pan-down';
+      case 'cta':
+        return 'zoom-in';
+      case 'callout':
+      default:
+        return 'cinematic';
+    }
+  }
+
   // ─── Chuẩn bị thư mục ───────────────────────────────────────────────────
   const timestamp = Date.now();
   const tempDir = path.join(CONFIG.tempDir, `run_${timestamp}`);
@@ -75,7 +98,7 @@ export async function renderVideo(
   report(30, 'Hoàn thành TTS');
 
   // ─── Bước 2: Render PNG + tạo clip từng scene ────────────────────────────
-  const clipPaths: string[] = [];
+  const clips: ClipAsset[] = [];
   const sceneStep = 50 / scenes.length; // 30% → 80%
 
   for (let i = 0; i < scenes.length; i++) {
@@ -95,11 +118,12 @@ export async function renderVideo(
     }
     const duration = await getAudioDuration(audioPath);
 
-    // 2c. Tạo video clip (PNG + kenBurns + audio)
+    // 2c. Tạo video clip (PNG + motion + audio)
     const clipPath = path.join(clipsDir, `${scene.id}.mp4`);
     report(basePct + Math.round(sceneStep / 2), `Render clip "${scene.id}" (${duration.toFixed(1)}s)...`);
-    createVideoClip(imgPath, audioPath, clipPath, scene.kenBurns ?? 'zoom-in', duration);
-    clipPaths.push(clipPath);
+    const motion = pickMotionForScene(scene, i);
+    createVideoClip(imgPath, audioPath, clipPath, motion, duration);
+    clips.push({ path: clipPath, duration: duration + 0.5 });
   }
 
   // ─── Bước 3: Concat tất cả clip ─────────────────────────────────────────
@@ -107,8 +131,8 @@ export async function renderVideo(
   const safeTitle = title.replace(/\s+/g, '_');
   const outputPath = path.join(CONFIG.outputDir, `${safeTitle}_${timestamp}.mp4`);
 
-  report(85, 'Ghép tất cả cảnh thành video cuối...');
-  concatClips(clipPaths, outputPath);
+  report(85, 'Ghép tất cả cảnh thành video cuối với chuyển cảnh mượt...');
+  concatClipsWithTransitions(clips, outputPath);
 
   // ─── Bước 4: Dọn dẹp temp ───────────────────────────────────────────────
   report(95, 'Dọn dẹp file tạm...');

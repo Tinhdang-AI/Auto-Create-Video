@@ -405,6 +405,53 @@ function iconEmoji(icon: string): string {
   return map[icon.toLowerCase()] || '💡';
 }
 
+// ─── CTA (Call To Action) ────────────────────────────────────────────────────
+export function ctaTemplate(data: { headline?: string; ctaText?: string; icon?: string }): string {
+  const headline = data?.headline ?? 'Bạn muốn tìm hiểu thêm?';
+  const ctaText  = data?.ctaText  ?? '👉 Nhấn vào link ở phần bình luận';
+  const icon     = data?.icon     ?? 'star';
+
+  return `<!DOCTYPE html><html><head><meta charset="UTF-8">
+  <style>${BASE_STYLE}
+    .cta-container {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 60px;
+      height: 100%;
+    }
+    .icon-big {
+      font-size: 180px;
+      text-shadow: 0 0 80px rgba(56,189,248,0.6);
+    }
+    .cta-headline {
+      font-size: 72px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.3;
+      text-align: center;
+      max-width: 900px;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+    .cta-button {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      padding: 40px 60px;
+      border-radius: 80px;
+      font-size: 56px;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 20px 60px rgba(56,189,248,0.5);
+      border: 4px solid rgba(255,255,255,0.3);
+      text-align: center;
+      line-height: 1.2;
+    }
+  </style></head><body>
+  <div class="container cta-container">
+    <div class="icon-big">\${iconEmoji(icon)}</div>
+    <div class="cta-headline">\${headline}</div>
+    <div class="cta-button">\${ctaText}</div>
+  </div>
+  </body></html>`;
+}
+
 // ─── FACTORY ─────────────────────────────────────────────────────────────────
 export function renderHTMLForScene(scene: any, channelName?: string): string {
   // Nếu scene không có templateData thì fallback về callout
@@ -424,6 +471,8 @@ export function renderHTMLForScene(scene: any, channelName?: string): string {
       return calloutTemplate(td);
     case 'timeline':
       return timelineTemplate(td);
+    case 'cta':
+      return ctaTemplate(td);
     default:
       return calloutTemplate({ statement: scene?.voiceText ?? '...', tag: '' });
   }
